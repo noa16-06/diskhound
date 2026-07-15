@@ -51,13 +51,17 @@ DiskHound starts in your home directory.
 
 ## Usage
 
-| Action | Effect |
-| --- | --- |
-| Click a folder row | Descend into that folder |
-| ← (Back) | Return to the previously visited folder |
-| ↑ (Up) | Go to the parent folder |
-| ⟳ (Refresh) | Rescan the current folder |
-| 🗑 on a row | Delete that entry (with confirmation) |
+| Action | Shortcut | Effect |
+| --- | --- | --- |
+| Click a folder row | | Descend into that folder |
+| ← (Back) | Alt+← | Return to the previously visited folder |
+| ↑ (Up) | Alt+↑ | Go to the parent folder |
+| ⟳ (Refresh) | F5 / Ctrl+R | Rescan the current folder |
+| 🗑 on a row | | Delete that entry (with confirmation) |
+| Quit | Ctrl+Q | Close DiskHound |
+
+Each row also shows what percentage of the current folder's total an entry
+takes up; the size bar turns orange above 15 % and red above 35 %.
 
 > ⚠️ **“Delete permanently” is irreversible.** It removes the entry and all
 > of its contents and immediately frees the space. When in doubt, use
@@ -71,6 +75,17 @@ DiskHound walks the directory tree with `opendir`/`readdir` and sums
 on a background `GThread`; results are handed to the GTK main loop via
 `g_idle_add`. A generation counter cancels stale scans when you navigate
 away before a scan finishes.
+
+## Project structure
+
+```
+src/
+├── main.c     Entry point: GtkApplication setup and initial state
+├── app.h      Shared App struct passed to every module
+├── ui.c/.h    Window, header bar, list rows, CSS, navigation, shortcuts
+├── scanner.c/.h  Recursive size computation on a worker thread
+└── delete.c/.h   Trash / permanent delete with confirmation dialog
+```
 
 ## License
 
