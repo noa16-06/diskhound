@@ -1,5 +1,7 @@
 # 🐕 DiskHound
 
+[![CI](https://github.com/noa16-06/diskhound/actions/workflows/ci.yml/badge.svg)](https://github.com/noa16-06/diskhound/actions/workflows/ci.yml)
+
 **DiskHound sniffs out what's eating your disk space.**
 
 A fast, minimal disk usage analyzer for Linux, written in C with GTK4.
