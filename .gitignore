@@ -1,2 +1,10 @@
+# Build artifacts
 diskhound
 *.o
+
+# JetBrains IDE
+.idea/
+
+# Editor / OS
+.vscode/
+.DS_Store
